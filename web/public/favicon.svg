@@ -2,11 +2,11 @@
   <clipPath id="tile"><rect width="512" height="512" rx="96"/></clipPath>
   <g clip-path="url(#tile)">
     <rect width="512" height="512" fill="#1C1B1A"/>
-    <g fill="none" stroke="#F0EAE0" stroke-width="32">
-      <path d="M256 330C112 228 142 62 256 62S400 228 256 330"/>
-      <path d="M256 330C174 228 190 62 256 62S338 228 256 330"/>
-      <path d="M256 330V62"/>
+    <g fill="none" stroke="#FFF8EF" stroke-width="24">
+      <path d="M256 330C120 230 150 64 256 64S392 230 256 330"/>
+      <path d="M256 330C178 230 196 64 256 64S334 230 256 330"/>
+      <path d="M256 330V64"/>
     </g>
-    <rect x="218" y="312" width="76" height="152" rx="38" fill="#E8618C"/>
+    <rect x="220" y="314" width="72" height="150" rx="36" fill="#E8618C"/>
   </g>
 </svg>
