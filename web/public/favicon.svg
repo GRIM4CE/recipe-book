@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#E85D4C"/>
-  <rect x="136" y="104" width="240" height="304" rx="24" fill="#FFF8EF"/>
-  <rect x="136" y="104" width="240" height="88" rx="24" fill="#F2A93B"/>
-  <rect x="136" y="168" width="240" height="24" fill="#F2A93B"/>
-  <circle cx="256" cy="148" r="24" fill="#FFF8EF"/>
-  <rect x="168" y="232" width="176" height="20" rx="10" fill="#D8C4AE"/>
-  <rect x="168" y="276" width="176" height="20" rx="10" fill="#D8C4AE"/>
-  <rect x="168" y="320" width="120" height="20" rx="10" fill="#D8C4AE"/>
+  <clipPath id="tile"><rect width="512" height="512" rx="96"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#1C1B1A"/>
+    <g fill="none" stroke="#FFF8EF" stroke-width="24">
+      <path d="M256 330C120 230 150 64 256 64S392 230 256 330"/>
+      <path d="M256 330C178 230 196 64 256 64S334 230 256 330"/>
+      <path d="M256 330V64"/>
+    </g>
+    <rect x="220" y="314" width="72" height="150" rx="36" fill="#E8618C"/>
+  </g>
 </svg>
