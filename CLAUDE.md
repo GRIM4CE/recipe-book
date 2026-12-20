@@ -89,7 +89,7 @@ Before committing, search the staged diff for these. If one slipped into a commi
 
 Record `docs/adr/0001-ticketed-agent-workflow.md` has the reasoning.
 
-1. **Plan.** Work starts as a ticket in the Recipe (`REC`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
+1. **Plan.** Work starts as a ticket in the Recipe Book (`REC`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
 2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer and the `pr-writer` agent opening it.
 3. **Show it.** A ticket that changes a screen carries proof: a screenshot gallery (`create-screenshot-gallery`) and a video walkthrough (`record-video-walkthrough`), both driven by Playwright.
 4. **Merge.** Only the owner merges into `main`. `.claude/settings.json` refuses the plain commands for it.
@@ -98,7 +98,7 @@ Commit, push and open a pull request only when the owner asks. Asking for a tick
 
 ### Done means
 
-- `npm run typecheck`, `npm test`, `npm test --prefix web` and `npm run build --prefix web` pass, locally and on GitHub.
+- Every check command under "Review" passes, locally and on GitHub.
 - A changed screen was looked at in a browser at phone (390 × 844) and laptop (1280 × 800) width, and has its gallery and walkthrough.
 - A decision that is costly to undo has a record in `docs/adr/`.
 - The report says which checks ran, and what was not checked.
@@ -118,7 +118,7 @@ Show only the work at hand: each saved shot or clip shows something the ticket a
 
 ### Notes
 
-Plans, research and lessons go in the project's Obsidian vault (the owner's second brain), through the owner's global `obsidian-vault` and `log-improvement` skills and this project's own `retrospective` skill. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is and links the Linear team. Never write either into a tracked file. The specs and plans in `docs/superpowers/` are from before this workflow; leave them as they are and write new ones in the vault.
+Plans, research and lessons go in the project's Obsidian vault (the owner's second brain), through the owner's global `obsidian-vault`, `log-improvement` and `retrospective` skills. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is and links the Linear team. Never write either into a tracked file. The specs and plans in `docs/superpowers/` are from before this workflow; leave them as they are and write new ones in the vault.
 
 That vault is the only one this project may open. Never read, search or change another project's vault; ask the owner to bring over what is needed.
 
@@ -129,3 +129,65 @@ A cloud session has no vault and may have no Linear connection. Say what could n
 ### Scratch space
 
 `tmp/` is ignored by Git, so each worktree has its own. Put scratch notes, Playwright scripts and throwaway output there, never in tracked folders.
+
+## Shared skills
+
+The owner's global skills are the same in every project and read what differs from this table. If one is missing (a cloud session has none of them), say so rather than writing a copy here. Where a row differs from a skill's own text, the row wins. This project's own skill is `verify`.
+
+| Name | This project |
+| --- | --- |
+| **Linear team** | Recipe Book (`REC`), and no other team |
+| **New issues** | Through `plan-tickets`, in the `REC` team, once the owner approves: Todo when ready to build, otherwise Backlog |
+| **Planning skill** | `plan-tickets` |
+| **Audience** | The family, who cook from the app on their phones, and the owner who runs it |
+| **Branch names** | `rec-<number>-<short-name>` |
+| **Install** | `npm ci`, `npm ci --prefix web`, then `npm run seed` |
+| **Wording only** | A diff that changes nothing but words on a page or in Markdown |
+| **After a merge** | Confirm the deployed app shows the change, or ask the owner to. Amplify deploys the web app on every merge; `deploy-api.yml` deploys the API only when `src/`, `template.yaml` or the root package files change. A ticket that deploys nothing needs no check |
+| **Work log** | The ticket comments `deliver-ticket` writes: what blocked or changed the work, a failed Stickler round, and the pull request opening |
+| **Process files** | `CLAUDE.md`, `.claude/`, `.mcp.json`, `docs/adr/` |
+| **Decisions folder** | `docs/adr/` |
+| **Pull request base** | `main` |
+| **Review folder** | `tmp/reviews/<issue id>/` in the main checkout |
+| **Review page** | None |
+| **Seeded server** | `npm run seed`, then `npm run all`; open the URL Vite prints. Stop any other recipe-book dev server first: the API port, 4181, is fixed, so the pages would show another checkout's data. For a clean start, stop the servers, delete the worktree's `data/recipe-book.db` and seed again |
+| **End-to-end tests** | None yet. Playwright is not a dependency, so the gallery and walkthrough skills stop until a ticket adds it and updates this row. Check with `npm ls @playwright/test`: `npx playwright --version` downloads a copy and answers even when it is missing |
+| **Widths** | Phone 390 × 844 and laptop 1280 × 800. Phone comes first, because the family reads recipes on their phones: record a walkthrough at phone width, and add a laptop clip only when the change looks different there |
+| **Callout color** | Violet, `#7B2FF7`. The category cards already use pink |
+
+When planning a ticket:
+
+- Read the older specs in `docs/superpowers/specs/` where they cover the area.
+- Split anything that mixes a schema or API change with a redesign.
+- Add a "Proof" section after "Done when": the screens and states the gallery and the walkthrough must show, at both **Widths**, or `none: no screen changes`. A ticket without it is not ready.
+- A schema or API change names its tables, columns or routes. A ticket that records what people do names each thing recorded, and who can see it.
+
+When delivering a ticket:
+
+- Once Stickler passes a commit, make the proof the ticket asks for on that commit: `create-screenshot-gallery`, then `record-video-walkthrough`. Open every picture before it leaves the machine, and leave out any that shows a private detail.
+- Open the pull request through the `pr-writer` agent. Give it the ticket id, the checks, Stickler's verdict, the choices made, and where the gallery and walkthrough are, for the owner to attach by hand.
+
+For a shot or a clip:
+
+- Use only a worktree's seeded recipes and invented names, as "Review media" says.
+- Routes are hashes, such as `#/recipes/<id>`, `#/new` and `#/categories`. The `verify` skill has the sign-in steps.
+- The app renders in the browser, so wait for the recipe cards (`a.card`) or the screen's own content.
+- Cover the states the change touches: signed out and signed in, English and French, a filter with results and with none, a recipe with and without a photo, a form with an error.
+
+## Review
+
+The `stickler` agent reads this section. In a ticket, "Done when" holds the acceptance criteria and the requirements, "Not doing" is what is out of scope, and "Proof" lists what the gallery and walkthrough must show.
+
+Check commands, all four on every diff. There is no linter:
+
+- `npm run typecheck`
+- `npm test`
+- `npm test --prefix web`
+- `npm run build --prefix web`
+
+Checks of this project's own:
+
+- The rules under "Gotchas" in `.claude/conventions.md` still hold: `src/lambda.ts` imports `@libsql/client/web`, CORS is set in Express only, the db client is injected into `createApp()`, and local dev needs no AWS credentials.
+- A schema change is applied by `applySchema()` without breaking a database that already has data.
+- No private detail is in the diff, as "Private details" says. Anything that records what people do in the app stores no more than the ticket names.
+- Stickler looks at each changed screen itself, on the **Seeded server** and at both **Widths**. Seeding writes the worktree's ignored `data/`, which is allowed. The `verify` skill says how to drive the app.
