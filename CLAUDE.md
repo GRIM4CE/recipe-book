@@ -132,13 +132,18 @@ A cloud session has no vault and may have no Linear connection. Say what could n
 
 ## Shared skills
 
-The owner's global skills are the same in every project and read what differs from this table. If one is missing (a cloud session has none of them), say so rather than writing a copy here. Where a row differs from a skill's own text, the row wins. This project's own skills are `plan-tickets`, `deliver-ticket` and `verify`.
+The owner's global skills are the same in every project and read what differs from this table. If one is missing (a cloud session has none of them), say so rather than writing a copy here. Where a row differs from a skill's own text, the row wins. This project's own skill is `verify`.
 
 | Name | This project |
 | --- | --- |
 | **Linear team** | Recipe Book (`REC`), and no other team |
 | **New issues** | Through `plan-tickets`, in the `REC` team, once the owner approves: Todo when ready to build, otherwise Backlog |
 | **Planning skill** | `plan-tickets` |
+| **Audience** | The family, who cook from the app on their phones, and the owner who runs it |
+| **Branch names** | `rec-<number>-<short-name>` |
+| **Install** | `npm ci`, `npm ci --prefix web`, then `npm run seed` |
+| **Wording only** | A diff that changes nothing but words on a page or in Markdown |
+| **After a merge** | Confirm the deployed app shows the change, or ask the owner to. Amplify deploys the web app on every merge; `deploy-api.yml` deploys the API only when `src/`, `template.yaml` or the root package files change. A ticket that deploys nothing needs no check |
 | **Work log** | The ticket comments `deliver-ticket` writes: what blocked or changed the work, a failed Stickler round, and the pull request opening |
 | **Process files** | `CLAUDE.md`, `.claude/`, `.mcp.json`, `docs/adr/` |
 | **Decisions folder** | `docs/adr/` |
@@ -149,6 +154,18 @@ The owner's global skills are the same in every project and read what differs fr
 | **End-to-end tests** | None yet. Playwright is not a dependency, so the gallery and walkthrough skills stop until a ticket adds it. Check with `npm ls @playwright/test`: `npx playwright --version` downloads a copy and answers even when it is missing |
 | **Widths** | Phone 390 × 844 and laptop 1280 × 800. Phone comes first, because the family reads recipes on their phones: record a walkthrough at phone width, and add a laptop clip only when the change looks different there |
 | **Callout color** | Violet, `#7B2FF7`. The category cards already use pink |
+
+When planning a ticket:
+
+- Read the older specs in `docs/superpowers/specs/` where they cover the area.
+- Split anything that mixes a schema or API change with a redesign.
+- Add a "Proof" section after "Done when": the screens and states the gallery and the walkthrough must show, at both **Widths**, or `none: no screen changes`. A ticket without it is not ready.
+- A schema or API change names its tables, columns or routes. A ticket that records what people do names each thing recorded, and who can see it.
+
+When delivering a ticket:
+
+- Once Stickler passes a commit, make the proof the ticket asks for on that commit: `create-screenshot-gallery`, then `record-video-walkthrough`. Open every picture before it leaves the machine, and leave out any that shows a private detail.
+- Open the pull request through the `pr-writer` agent. Give it the ticket id, the checks, Stickler's verdict, the choices made, and where the gallery and walkthrough are, for the owner to attach by hand.
 
 For a shot or a clip:
 
