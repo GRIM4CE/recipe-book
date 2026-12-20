@@ -1,6 +1,6 @@
 # 0001 — Small tickets, Playwright proof, an independent review and an owner who merges
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0002](0002-shared-skills-and-team-key.md): the Linear sign-in, and where the proof, retrospective and review files live
 Recorded: 2026-12-20
 
 ## Context

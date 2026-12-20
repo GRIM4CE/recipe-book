@@ -17,3 +17,4 @@ left as they were written.
 | No. | Decision |
 | --- | --- |
 | [0001](0001-ticketed-agent-workflow.md) | Small tickets, Playwright proof, an independent review and an owner who merges |
+| [0002](0002-shared-skills-and-team-key.md) | Shared skills from the owner's global folder, and a Linear key for this team only |

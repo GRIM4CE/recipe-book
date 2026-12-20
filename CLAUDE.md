@@ -98,7 +98,7 @@ Commit, push and open a pull request only when the owner asks. Asking for a tick
 
 ### Done means
 
-- `npm run typecheck`, `npm test`, `npm test --prefix web` and `npm run build --prefix web` pass, locally and on GitHub.
+- Every check command under "Review" passes, locally and on GitHub.
 - A changed screen was looked at in a browser at phone (390 × 844) and laptop (1280 × 800) width, and has its gallery and walkthrough.
 - A decision that is costly to undo has a record in `docs/adr/`.
 - The report says which checks ran, and what was not checked.
@@ -118,7 +118,7 @@ Show only the work at hand: each saved shot or clip shows something the ticket a
 
 ### Notes
 
-Plans, research and lessons go in the project's Obsidian vault (the owner's second brain), through the owner's global `obsidian-vault` and `log-improvement` skills and this project's own `retrospective` skill. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is and links the Linear team. Never write either into a tracked file. The specs and plans in `docs/superpowers/` are from before this workflow; leave them as they are and write new ones in the vault.
+Plans, research and lessons go in the project's Obsidian vault (the owner's second brain), through the owner's global `obsidian-vault`, `log-improvement` and `retrospective` skills. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is and links the Linear team. Never write either into a tracked file. The specs and plans in `docs/superpowers/` are from before this workflow; leave them as they are and write new ones in the vault.
 
 That vault is the only one this project may open. Never read, search or change another project's vault; ask the owner to bring over what is needed.
 
@@ -129,3 +129,48 @@ A cloud session has no vault and may have no Linear connection. Say what could n
 ### Scratch space
 
 `tmp/` is ignored by Git, so each worktree has its own. Put scratch notes, Playwright scripts and throwaway output there, never in tracked folders.
+
+## Shared skills
+
+The owner's global skills are the same in every project and read what differs from this table. If one is missing (a cloud session has none of them), say so rather than writing a copy here. This project's own skills are `plan-tickets`, `deliver-ticket` and `verify`.
+
+| Name | This project |
+| --- | --- |
+| **Linear team** | Recipe Book (`REC`), and no other team |
+| **New issues** | Through `plan-tickets`, in the `REC` team, once the owner approves: Todo when ready to build, otherwise Backlog |
+| **Planning skill** | `plan-tickets` |
+| **Work log** | The ticket comments `deliver-ticket` writes: what blocked or changed the work, a failed Stickler round, and the pull request opening |
+| **Process files** | `CLAUDE.md`, `.claude/`, `.mcp.json`, `docs/adr/` |
+| **Decisions folder** | `docs/adr/` |
+| **Pull request base** | `main` |
+| **Review folder** | `tmp/reviews/<issue id>/` in the main checkout |
+| **Review page** | None |
+| **Seeded server** | `npm run seed`, then `npm run all`; open the URL Vite prints. Stop any other recipe-book dev server first: the API port, 4181, is fixed, so the pages would show another checkout's data. For a clean start, stop the servers, delete the worktree's `data/recipe-book.db` and seed again |
+| **End-to-end tests** | None yet. Playwright is not a dependency, so the gallery and walkthrough skills stop until a ticket adds it. Check with `npm ls @playwright/test`: `npx playwright --version` downloads a copy and answers even when it is missing |
+| **Widths** | Phone 390 × 844 and laptop 1280 × 800. Phone comes first, because the family reads recipes on their phones: record a walkthrough at phone width, and add a laptop clip only when the change looks different there |
+| **Callout color** | Violet, `#7B2FF7`. The category cards already use pink |
+
+For a shot or a clip:
+
+- Use only a worktree's seeded recipes and invented names, as "Review media" says.
+- Routes are hashes, such as `#/recipes/<id>`, `#/new` and `#/categories`. The `verify` skill has the sign-in steps.
+- The app renders in the browser, so wait for the recipe cards (`a.card`) or the screen's own content.
+- Cover the states the change touches: signed out and signed in, English and French, a filter with results and with none, a recipe with and without a photo, a form with an error.
+
+## Review
+
+The `stickler` agent reads this section. In a ticket, "Done when" holds the acceptance criteria and "Not doing" is what is out of scope.
+
+Check commands, all four on every diff:
+
+- `npm run typecheck`
+- `npm test`
+- `npm test --prefix web`
+- `npm run build --prefix web`
+
+Checks of this project's own:
+
+- The rules under "Gotchas" in `.claude/conventions.md` still hold: `src/lambda.ts` imports `@libsql/client/web`, CORS is set in Express only, the db client is injected into `createApp()`, and local dev needs no AWS credentials.
+- A schema change is applied by `applySchema()` without breaking a database that already has data.
+- No private detail is in the diff, as "Private details" says. Anything that records what people do in the app stores no more than the ticket names.
+- A changed screen was looked at on the **Seeded server**, at both **Widths**. The `verify` skill says how to drive the app.
