@@ -132,7 +132,7 @@ A cloud session has no vault and may have no Linear connection. Say what could n
 
 ## Shared skills
 
-The owner's global skills are the same in every project and read what differs from this table. If one is missing (a cloud session has none of them), say so rather than writing a copy here. This project's own skills are `plan-tickets`, `deliver-ticket` and `verify`.
+The owner's global skills are the same in every project and read what differs from this table. If one is missing (a cloud session has none of them), say so rather than writing a copy here. Where a row differs from a skill's own text, the row wins. This project's own skills are `plan-tickets`, `deliver-ticket` and `verify`.
 
 | Name | This project |
 | --- | --- |
@@ -159,7 +159,7 @@ For a shot or a clip:
 
 ## Review
 
-The `stickler` agent reads this section. In a ticket, "Done when" holds the acceptance criteria and "Not doing" is what is out of scope.
+The `stickler` agent reads this section. In a ticket, "Done when" holds the acceptance criteria and the requirements, "Not doing" is what is out of scope, and "Proof" lists what the gallery and walkthrough must show.
 
 Check commands, all four on every diff:
 
@@ -173,4 +173,4 @@ Checks of this project's own:
 - The rules under "Gotchas" in `.claude/conventions.md` still hold: `src/lambda.ts` imports `@libsql/client/web`, CORS is set in Express only, the db client is injected into `createApp()`, and local dev needs no AWS credentials.
 - A schema change is applied by `applySchema()` without breaking a database that already has data.
 - No private detail is in the diff, as "Private details" says. Anything that records what people do in the app stores no more than the ticket names.
-- A changed screen was looked at on the **Seeded server**, at both **Widths**. The `verify` skill says how to drive the app.
+- Stickler looks at each changed screen itself, on the **Seeded server** and at both **Widths**. Seeding writes the worktree's ignored `data/`, which is allowed. The `verify` skill says how to drive the app.
