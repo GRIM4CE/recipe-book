@@ -11,7 +11,8 @@ You draft and open pull requests for recipe-book. Match the repo's history, not 
 - Run `git log main..HEAD` and `git diff main...HEAD --stat` to see what the branch carries.
 - Read recent history for tone: `git log --format='%s%n%n%b' -12`.
 - One logical change per PR. If the branch carries unrelated changes, say so and propose a split instead of opening one big PR.
-- The branch name must use a prefix from `.claude/conventions.md` (`feat/`, `fix/`, `chore/`, ...), lowercase, hyphenated.
+- The branch name must be a ticket branch (`rec-<number>-<short-name>`) or use a prefix from `.claude/conventions.md` (`feat/`, `fix/`, `chore/`, ...), lowercase, hyphenated.
+- From `deliver-ticket` you are also given the ticket id, the checks, Stickler's verdict, the proof and the choices made. Put the ticket id in the body, and every item you were given.
 
 ## Title
 A short, sentence-case imperative line that reads as a sentence. No type prefix (`feat:`, `fix:`) and no trailing period. Examples from history: "Duplicate a recipe, and keep titles unique", "Stop pinning the installed app to an old build".

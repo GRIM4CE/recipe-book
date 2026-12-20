@@ -16,6 +16,7 @@ Keep nested files focused; they supplement the root file, not replace it. Root f
 - Conventions for titles, body format, and PR sizing live in the `pr-writer` agent (`.claude/agents/pr-writer.md`). Use that agent when drafting a PR.
 - Always invoke the `pr-writer` agent to draft *and* open PRs. Don't call `gh pr create` or the GitHub MCP `create_pull_request` tool directly.
 - Open PRs ready for review, not as drafts.
+- Only the owner merges. A PR for a Linear ticket is opened by the `deliver-ticket` skill, which hands `pr-writer` what it found (see "How work moves" in `CLAUDE.md`).
 
 ## Commits
 - Write concise commit messages focused on *why*, not *what*.
@@ -28,6 +29,8 @@ Keep nested files focused; they supplement the root file, not replace it. Root f
 - Don't modify git config or hooks.
 
 ## Branches
+A branch for a Linear ticket is named `rec-<number>-<short-name>`, for example `rec-12-usage-events`. Other work uses a prefix below.
+
 **Prefixes:**
 - `feat/` — new feature
 - `fix/` — bug fix

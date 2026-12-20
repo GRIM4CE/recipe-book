@@ -46,3 +46,9 @@ data/
 
 # Session scratch (subagent-driven-development ledger)
 .superpowers/
+
+# Local to one machine
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+tmp/

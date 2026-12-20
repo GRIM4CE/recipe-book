@@ -69,3 +69,63 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ## Project conventions
 
 The above are general behavioral rules. Project-specific operational conventions — pull requests, commits, branch naming, git rules, dependencies, testing, safety, and commands — live in [`.claude/conventions.md`](.claude/conventions.md). Read that file when a task touches any of those areas.
+
+---
+
+## Private details
+
+This repository is public, and so is everything in its tickets' pull requests. Keep these out of tracked files, and out of ticket, commit and pull request text:
+
+- The family's names, usernames and email addresses, including the Cognito accounts and `ADMIN_USERNAMES`
+- The deployed URLs (Amplify app, Lambda Function URL), the Turso database URL, bucket names and AWS account ids
+- Keys, tokens and secrets of any kind
+- Local paths and vault paths, and links into the owner's Linear workspace
+
+Production holds the family's own recipes and photos, and once usage is measured, data about the people using the app. A screenshot, video or export of production data never goes into a pull request, a ticket or the vault. The main checkout's `data/` may hold the owner's own recipes too; proof is made on a freshly seeded database (see "Review media").
+
+Before committing, search the staged diff for these. If one slipped into a commit that is not pushed, fix it and amend. If it is pushed, stop and ask the owner.
+
+## How work moves
+
+Record `docs/adr/0001-ticketed-agent-workflow.md` has the reasoning.
+
+1. **Plan.** Work starts as a ticket in the Recipe (`REC`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
+2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer and the `pr-writer` agent opening it.
+3. **Show it.** A ticket that changes a screen carries proof: a screenshot gallery (`create-screenshot-gallery`) and a video walkthrough (`record-video-walkthrough`), both driven by Playwright.
+4. **Merge.** Only the owner merges into `main`. `.claude/settings.json` refuses the plain commands for it.
+
+Commit, push and open a pull request only when the owner asks. Asking for a ticket to be delivered is that ask.
+
+### Done means
+
+- `npm run typecheck`, `npm test`, `npm test --prefix web` and `npm run build --prefix web` pass, locally and on GitHub.
+- A changed screen was looked at in a browser at phone (390 × 844) and laptop (1280 × 800) width, and has its gallery and walkthrough.
+- A decision that is costly to undo has a record in `docs/adr/`.
+- The report says which checks ran, and what was not checked.
+
+### Review media
+
+Proof is made on invented data: a worktree's own `data/`, filled by `npm run seed`, which writes only sample recipes. Never on the main checkout's `data/` and never on production.
+
+Everything for one ticket goes in the main checkout's ignored `tmp/reviews/<ticket id>/`, so it outlives the worktree. From a worktree, the main checkout is `"$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`. Touch nothing else there.
+
+| Skill                       | Saves                                                           | Where                                  |
+| --------------------------- | --------------------------------------------------------------- | -------------------------------------- |
+| `create-screenshot-gallery` | Annotated screenshots of the changed screens, with a note       | `tmp/reviews/<ticket id>/screenshots/` |
+| `record-video-walkthrough`  | A video of about a minute, cut from the change's Playwright run | `tmp/reviews/<ticket id>/recordings/`  |
+
+Show only the work at hand: each saved shot or clip shows something the ticket added, changed or removed. Scratch scripts and check shots stay in the worktree's `tmp/`.
+
+### Notes
+
+Plans, research and lessons go in the project's Obsidian vault (the owner's second brain), through the owner's global `obsidian-vault` and `log-improvement` skills and this project's own `retrospective` skill. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is and links the Linear team. Never write either into a tracked file. The specs and plans in `docs/superpowers/` are from before this workflow; leave them as they are and write new ones in the vault.
+
+That vault is the only one this project may open. Never read, search or change another project's vault; ask the owner to bring over what is needed.
+
+Global skills name no project. A rule starts here, and moves to them only when a second project needs it too and the owner says yes.
+
+A cloud session has no vault and may have no Linear connection. Say what could not be read or written, and put a note meant for the vault in the report.
+
+### Scratch space
+
+`tmp/` is ignored by Git, so each worktree has its own. Put scratch notes, Playwright scripts and throwaway output there, never in tracked folders.
