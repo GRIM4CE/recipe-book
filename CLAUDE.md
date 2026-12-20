@@ -89,7 +89,7 @@ Before committing, search the staged diff for these. If one slipped into a commi
 
 Record `docs/adr/0001-ticketed-agent-workflow.md` has the reasoning.
 
-1. **Plan.** Work starts as a ticket in the Recipe (`REC`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
+1. **Plan.** Work starts as a ticket in the Recipe Book (`REC`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
 2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer and the `pr-writer` agent opening it.
 3. **Show it.** A ticket that changes a screen carries proof: a screenshot gallery (`create-screenshot-gallery`) and a video walkthrough (`record-video-walkthrough`), both driven by Playwright.
 4. **Merge.** Only the owner merges into `main`. `.claude/settings.json` refuses the plain commands for it.
@@ -151,7 +151,7 @@ The owner's global skills are the same in every project and read what differs fr
 | **Review folder** | `tmp/reviews/<issue id>/` in the main checkout |
 | **Review page** | None |
 | **Seeded server** | `npm run seed`, then `npm run all`; open the URL Vite prints. Stop any other recipe-book dev server first: the API port, 4181, is fixed, so the pages would show another checkout's data. For a clean start, stop the servers, delete the worktree's `data/recipe-book.db` and seed again |
-| **End-to-end tests** | None yet. Playwright is not a dependency, so the gallery and walkthrough skills stop until a ticket adds it. Check with `npm ls @playwright/test`: `npx playwright --version` downloads a copy and answers even when it is missing |
+| **End-to-end tests** | None yet. Playwright is not a dependency, so the gallery and walkthrough skills stop until a ticket adds it and updates this row. Check with `npm ls @playwright/test`: `npx playwright --version` downloads a copy and answers even when it is missing |
 | **Widths** | Phone 390 × 844 and laptop 1280 × 800. Phone comes first, because the family reads recipes on their phones: record a walkthrough at phone width, and add a laptop clip only when the change looks different there |
 | **Callout color** | Violet, `#7B2FF7`. The category cards already use pink |
 
@@ -178,7 +178,7 @@ For a shot or a clip:
 
 The `stickler` agent reads this section. In a ticket, "Done when" holds the acceptance criteria and the requirements, "Not doing" is what is out of scope, and "Proof" lists what the gallery and walkthrough must show.
 
-Check commands, all four on every diff:
+Check commands, all four on every diff. There is no linter:
 
 - `npm run typecheck`
 - `npm test`
