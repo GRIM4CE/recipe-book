@@ -154,6 +154,9 @@ The owner's global skills are the same in every project and read what differs fr
 | **End-to-end tests** | None yet. Playwright is not a dependency, so the gallery and walkthrough skills stop until a ticket adds it and updates this row. Check with `npm ls @playwright/test`: `npx playwright --version` downloads a copy and answers even when it is missing |
 | **Widths** | Phone 390 × 844 and laptop 1280 × 800. Phone comes first, because the family reads recipes on their phones: record a walkthrough at phone width, and add a laptop clip only when the change looks different there |
 | **Callout color** | Violet, `#7B2FF7`. The category cards already use pink |
+| **Definition of ready** | `.claude/definition-of-ready.md` |
+| **Small changes** | "Small changes" in `.claude/definition-of-ready.md`: the small-change checklist and the stamp |
+| **TypeSafe key** | `TYPESAFE_API_KEY` in the environment, from the owner's global Claude settings. No file in this repository holds it, so run the check without `--key-file` |
 
 When planning a ticket:
 
@@ -161,6 +164,10 @@ When planning a ticket:
 - Split anything that mixes a schema or API change with a redesign.
 - Add a "Proof" section after "Done when": the screens and states the gallery and the walkthrough must show, at both **Widths**, or `none: no screen changes`. A ticket without it is not ready.
 - A schema or API change names its tables, columns or routes. A ticket that records what people do names each thing recorded, and who can see it.
+- Once the owner approves the list, save each ticket in Backlog. Both checks below read the ticket as saved in Linear.
+- Run the `small-change` skill first on each saved ticket. If it says `small` and the ticket meets "Small changes" in the **Definition of ready**, post the stamp and move the ticket to Todo.
+- Otherwise the ticket takes the full checklist. Give it to a fresh `junior-engineer` agent, and after every revision give it to another fresh one, until one says Ready. Then move the ticket to Todo.
+- A revision that changes what gets built goes back to the owner first. After an edit to a stamped ticket, run the small-change check again.
 
 When delivering a ticket:
 
