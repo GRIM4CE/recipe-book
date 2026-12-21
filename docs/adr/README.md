@@ -18,3 +18,4 @@ left as they were written.
 | --- | --- |
 | [0001](0001-ticketed-agent-workflow.md) | Small tickets, Playwright proof, an independent review and an owner who merges |
 | [0002](0002-shared-skills-and-team-key.md) | Shared skills from the owner's global folder, and a Linear key for this team only |
+| [0003](0003-definition-of-ready-and-small-changes.md) | A definition of ready, a junior engineer review, and a short path for small changes |
