@@ -92,7 +92,7 @@ Record `docs/adr/0001-ticketed-agent-workflow.md` has the reasoning.
 1. **Plan.** Work starts as a ticket in the Recipe Book (`REC`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
 2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer and the `pr-writer` agent opening it.
 3. **Show it.** A ticket that changes a screen carries proof: a screenshot gallery (`create-screenshot-gallery`) and a video walkthrough (`record-video-walkthrough`), both driven by Playwright.
-4. **Merge.** Only the owner merges into `main`. `.claude/settings.json` refuses the plain commands for it.
+4. **Merge.** Only the owner merges into `main`, except Dependabot's npm minor and patch updates, which `ci.yml` merges once the checks pass (`docs/adr/0004-dependabot-auto-merge.md`). `.claude/settings.json` refuses the plain commands for it.
 
 Commit, push and open a pull request only when the owner asks. Asking for a ticket to be delivered is that ask.
 

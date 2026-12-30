@@ -16,7 +16,7 @@ Keep nested files focused; they supplement the root file, not replace it. Root f
 - Conventions for titles, body format, and PR sizing live in the `pr-writer` agent (`.claude/agents/pr-writer.md`). Use that agent when drafting a PR.
 - Always invoke the `pr-writer` agent to draft *and* open PRs. Don't call `gh pr create` or the GitHub MCP `create_pull_request` tool directly.
 - Open PRs ready for review, not as drafts.
-- Only the owner merges. A PR for a Linear ticket is opened by the `deliver-ticket` skill, which hands `pr-writer` what it found (see "How work moves" in `CLAUDE.md`).
+- Only the owner merges, except the Dependabot updates `ci.yml` merges (see "Dependencies"). A PR for a Linear ticket is opened by the `deliver-ticket` skill, which hands `pr-writer` what it found (see "How work moves" in `CLAUDE.md`).
 
 ## Commits
 - Write concise commit messages focused on *why*, not *what*.
@@ -58,7 +58,7 @@ A branch for a Linear ticket is named `rec-<number>-<short-name>`, for example `
 ## Dependencies
 - Prefer LTS or current stable releases for languages and runtimes; only move off LTS when a specific feature or fix requires it, and note why in the PR.
 - Pin or constrain versions in line with the ecosystem's conventions (lockfiles, version ranges).
-- Dependabot is enabled by default (see `.github/dependabot.yml`); keep minor/patch updates grouped to limit PR noise.
+- Dependabot is enabled by default (see `.github/dependabot.yml`); keep minor/patch updates grouped to limit PR noise. Those npm updates merge themselves once CI passes; majors and GitHub Actions updates wait for the owner.
 
 ## Testing
 - Add tests for new functionality; bug fixes should include a regression test.

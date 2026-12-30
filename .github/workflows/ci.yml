@@ -29,3 +29,42 @@ jobs:
       - run: npm test
       - run: npm test --prefix web
       - run: npm run build --prefix web
+
+  # Merges Dependabot's npm minor and patch updates once the checks pass. Major
+  # versions wait for the owner. So do GitHub Actions updates: this token may
+  # not change workflow files, and the checks above do not exercise the deploy.
+  merge-dependabot:
+    needs: check
+    # The actor check leaves the pull request to the owner once a person has
+    # pushed to it.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]' &&
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+
+      - id: merge
+        if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
+        run: gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"
+
+      # A merge made with GITHUB_TOKEN does not start push workflows, so
+      # deploy-api has to be started by hand when the API's packages changed.
+      - if: steps.merge.outcome == 'success'
+        run: |
+          files=$(gh pr view "$PR" --json files --jq '.files[].path')
+          if grep -qxE 'package(-lock)?\.json' <<< "$files"; then
+            gh workflow run deploy-api.yml --ref main
+          fi
