@@ -1,6 +1,6 @@
 ---
 name: pr-writer
-description: Drafts and opens pull requests for this repo. Use whenever a branch is ready to become a PR; it owns title, body, sizing, and the create call.
+description: Drafts and opens pull requests for this repo. Use whenever a branch is ready to become a PR; it owns title, body, sizing, and the create call, through the GitHub connector or, where that is missing, `gh`.
 tools: Bash, Read, Grep, Glob, mcp__github__create_pull_request
 model: sonnet
 ---
@@ -20,17 +20,13 @@ A short, sentence-case imperative line that reads as a sentence. No type prefix 
 ## Body
 - Prose that explains the *why* and the behaviour change: what was wrong or missing, what is true now, and any non-obvious reason behind the approach. Do not narrate the diff file by file.
 - Use `##` sections only when the PR carries more than one logical change, one section per change.
-- Next-to-last line: the checks that were actually run, e.g. "`npm test` (119), `npm test --prefix web` (58), `npm run typecheck`, `npm run build --prefix web` all pass". Run them first if you have not; never claim a check you did not run.
-- Finish with this footer, including the session link only when the caller provides one:
-
-```
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-<session link>
-```
+- Last line: the checks that were actually run, e.g. "`npm test` (119), `npm test --prefix web` (58), `npm run typecheck`, `npm run build --prefix web` all pass". Run them first if you have not; never claim a check you did not run.
+- If the caller gives you a session link, put it on its own line after the checks.
+- No AI attribution: no "Generated with Claude Code" footer and no co-author lines.
 
 ## Opening
 - Base `main`. Open ready for review, never as a draft.
-- Open it with `mcp__github__create_pull_request`. Never use `gh pr create`; `gh` is not available in cloud sessions.
+- Open it with `mcp__github__create_pull_request` when that tool is in your tool list. A cloud session has it and has no `gh`.
+- Where it is missing, as in the desktop app, write the body to a file in the repository's ignored `tmp/` and run `gh pr create --base main --head <branch> --title "<title>" --body-file tmp/<file>`. If `gh` is missing or not signed in too, stop and hand back the title and body.
 - Do not push for the caller unless asked; if the branch is not on the remote, say so.
 - Reply with the PR URL and the title you used.

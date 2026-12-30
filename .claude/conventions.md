@@ -14,7 +14,7 @@ Keep nested files focused; they supplement the root file, not replace it. Root f
 
 ## Pull requests
 - Conventions for titles, body format, and PR sizing live in the `pr-writer` agent (`.claude/agents/pr-writer.md`). Use that agent when drafting a PR.
-- Always invoke the `pr-writer` agent to draft *and* open PRs. Don't call `gh pr create` or the GitHub MCP `create_pull_request` tool directly.
+- Always invoke the `pr-writer` agent to draft *and* open PRs. Don't call `gh pr create` or the GitHub MCP `create_pull_request` tool directly. `pr-writer` uses the GitHub connector where it has one and `gh` where it does not, as in the desktop app.
 - Open PRs ready for review, not as drafts.
 - Only the owner merges, except the Dependabot updates `ci.yml` merges (see "Dependencies"). A PR for a Linear ticket is opened by the `deliver-ticket` skill, which hands `pr-writer` what it found (see "How work moves" in `CLAUDE.md`).
 
