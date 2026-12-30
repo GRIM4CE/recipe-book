@@ -1,6 +1,6 @@
 # 0001 — Small tickets, Playwright proof, an independent review and an owner who merges
 
-Status: Accepted. Superseded in part by [0002](0002-shared-skills-and-team-key.md): the Linear sign-in, and where the skills and the reviewing agent live; and by [0003](0003-definition-of-ready-and-small-changes.md): a definition of ready
+Status: Accepted. Superseded in part by [0002](0002-shared-skills-and-team-key.md): the Linear sign-in, and where the skills and the reviewing agent live; and by [0003](0003-definition-of-ready-and-small-changes.md): a definition of ready; and by [0004](0004-dependabot-auto-merge.md): Dependabot auto-merge
 Recorded: 2026-12-20
 
 ## Context
