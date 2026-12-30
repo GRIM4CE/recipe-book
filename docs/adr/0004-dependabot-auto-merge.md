@@ -30,6 +30,9 @@ replaced them. The owner asked for them to merge without their input.
 
 - These updates reach production with only CI, and Dependabot's seven-day
   cooldown, between them and the family.
+- The cooldown does not cover security updates. Those are off in this
+  repository today; if they are turned on, minor and patch ones merge without
+  the wait.
 - `ci` does not run again on `main` after such a merge.
 - Agents still may not merge, and every other pull request is still the
   owner's to merge.
